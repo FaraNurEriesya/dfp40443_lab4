@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <p>Penilaian (1–5):
                 <input name="rating" value="<?= escape((string) $rating) ?>"></p>
                 <p>Ulasan:<br>
-            <textarea name="comment" rows="4" cols="40" maxlength="200"><?= escape($comment) ?></textarea></p>
+            <textarea name="comment" rows="4" cols="40" ><?= escape($comment) ?></textarea></p>
             <p>Berapakah <?= newCaptcha() ?>? <input name="captcha"></p>
             <button type="submit">Hantar</button>
         </form>
