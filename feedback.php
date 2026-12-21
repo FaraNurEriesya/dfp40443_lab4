@@ -4,7 +4,7 @@ require_once __DIR__ . '/security.php';
 $errors = [];
 $success = false;
 $name = trim((string) filter_input(INPUT_POST, 'name'));
-$email = trim((string) filter_input(INPUT_POST, 'email '));
+$email = trim((string) filter_input(INPUT_POST, 'email'));
 $comment = trim((string) filter_input(INPUT_POST, 'comment'));
 $rating = filter_input(INPUT_POST, 'rating', FILTER_VALIDATE_INT, [
     'options' => ['min_range' => 1, 'max_range' => 5],
@@ -19,12 +19,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Isi nama (tidak melebihi 50 aksara).';
     }
     if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-
+     $errors[] = 'Isi alamat e-mel yang sah.';
     }
     if (!is_int($rating)) {
         $errors[] = 'Beri penilaian dari 1 hingga 5.';
     }
     if ($comment === '' || mb_strlen($comment) > 200) {
+        $errors[] = 'Isi ulasan (tidak melebihi 200 aksara).';
 
     }
     if (!isCorrectCaptcha(trim((string) filter_input(INPUT_POST, 'captcha')))) {
@@ -47,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php if ($success): ?>
         <p>Terima kasih, <?= escape($name) ?>. Penilaian anda: <?= $rating ?>.</p>
         <p>E-mel: <?= escape($email) ?></p> 
-        <p>Ulasan anda: <?= n12br(escape($comment)) ?></p>
+        <p>Ulasan anda: <?= nl2br(escape($comment)) ?></p>
         <p><a href="">Hantar maklum balas lain</a></p>
 
 
