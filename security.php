@@ -15,3 +15,19 @@ boolval{ return hash_equals(csrfToken(),
 $token);
 }
 
+/**Soalan CAPTCHA baharu */
+function newCaptcha(): string
+{
+    $first = random_int(1, 9);
+    $second = random_int(1, 9);
+    $_SESSION['captchaAnswer'] = $first + $second;
+    return "$first + $second";
+    }
+
+    /** Setiap soalan digunakan sekali sahaja */
+    function isCorrectCaptcha(string $answer): bool
+    {
+        $correct = $_SESSION['captchaAnswer'] ?? null;
+        unset($_SESSION['captchaAnswer']);
+        return $correct !== null && $answer === (string) $correct;
+    }
